@@ -1,0 +1,44 @@
+
+# Sensitive credentials
+.env
+.env.*
+!.env.example
+
+# Datasets
+dataset/
+datasets/
+data/
+
+# Large video and audio files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wav
+*.mp3
+
+# Model artifacts
+models/
+*.h5
+*.keras
+*.pth
+*.pt
+*.onnx
+*.pkl
+*.joblib
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+
+# Logs
+*.log

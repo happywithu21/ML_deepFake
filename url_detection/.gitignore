@@ -1,0 +1,13 @@
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+
+# API response cache
+datasets/raw/api_cache.json
+*.cache
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/

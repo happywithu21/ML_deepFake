@@ -1,0 +1,4 @@
+model,cv_f1_macro,cv_spam_recall,test_accuracy,test_precision_macro,test_recall_macro,test_f1_macro,test_f1_weighted,test_spam_precision,test_spam_recall,test_spam_f1,test_ham_recall,test_roc_auc,test_pr_auc,best_params
+Linear SVM (Calibrated),0.9693,0.9523,0.9838,0.9737,0.9808,0.9772,0.9839,0.9548,0.9754,0.965,0.9863,0.9965,0.9942,"{""C"": 0.5, ""class_weight"": ""balanced""}"
+Logistic Regression,0.9675,0.9508,0.9824,0.9718,0.9789,0.9753,0.9825,0.9518,0.9723,0.9619,0.9854,0.9965,0.9939,"{""C"": 5.0, ""class_weight"": ""balanced""}"
+Multinomial Naive Bayes,0.9668,0.9286,0.9803,0.9815,0.9623,0.9715,0.9801,0.9837,0.9292,0.9557,0.9954,0.9959,0.9898,"{""alpha"": 0.05}"

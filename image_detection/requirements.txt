@@ -1,0 +1,8 @@
+# Core HTTP, Environment & Image Processing (verified installed versions)
+requests==2.32.3
+python-dotenv==1.2.2
+pillow==12.1.1
+
+# Notebooks
+jupyter==1.1.1
+nbformat==5.10.4

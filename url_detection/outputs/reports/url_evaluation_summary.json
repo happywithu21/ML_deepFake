@@ -1,0 +1,180 @@
+{
+  "selected_model": "XGBoost",
+  "model_comparison": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.995,
+      "precision": 1.0,
+      "recall": 0.9884,
+      "f1_score": 0.9942,
+      "f1_macro": 0.9949,
+      "roc_auc": 0.9988
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.9965,
+      "precision": 0.9988,
+      "recall": 0.9931,
+      "f1_score": 0.9959,
+      "f1_macro": 0.9965,
+      "roc_auc": 0.999
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.9983,
+      "precision": 1.0,
+      "recall": 0.996,
+      "f1_score": 0.998,
+      "f1_macro": 0.9982,
+      "roc_auc": 0.9988
+    }
+  ],
+  "confusion_matrices": {
+    "Logistic Regression": [
+      [
+        2303,
+        0
+      ],
+      [
+        20,
+        1710
+      ]
+    ],
+    "Random Forest": [
+      [
+        2301,
+        2
+      ],
+      [
+        12,
+        1718
+      ]
+    ],
+    "XGBoost": [
+      [
+        2303,
+        0
+      ],
+      [
+        7,
+        1723
+      ]
+    ]
+  },
+  "classification_reports": {
+    "Logistic Regression": {
+      "Legitimate (0)": {
+        "precision": 0.9913904433921653,
+        "recall": 1.0,
+        "f1-score": 0.9956766104626027,
+        "support": 2303.0
+      },
+      "Phishing/Malicious (1)": {
+        "precision": 1.0,
+        "recall": 0.9884393063583815,
+        "f1-score": 0.9941860465116279,
+        "support": 1730.0
+      },
+      "accuracy": 0.9950409124721051,
+      "macro avg": {
+        "precision": 0.9956952216960826,
+        "recall": 0.9942196531791907,
+        "f1-score": 0.9949313284871153,
+        "support": 4033.0
+      },
+      "weighted avg": {
+        "precision": 0.9950836080168997,
+        "recall": 0.9950409124721051,
+        "f1-score": 0.9950372165535558,
+        "support": 4033.0
+      }
+    },
+    "Random Forest": {
+      "Legitimate (0)": {
+        "precision": 0.9948119325551232,
+        "recall": 0.9991315675206253,
+        "f1-score": 0.9969670710571924,
+        "support": 2303.0
+      },
+      "Phishing/Malicious (1)": {
+        "precision": 0.9988372093023256,
+        "recall": 0.9930635838150289,
+        "f1-score": 0.9959420289855072,
+        "support": 1730.0
+      },
+      "accuracy": 0.9965286387304736,
+      "macro avg": {
+        "precision": 0.9968245709287245,
+        "recall": 0.9960975756678271,
+        "f1-score": 0.9964545500213497,
+        "support": 4033.0
+      },
+      "weighted avg": {
+        "precision": 0.9965386195803304,
+        "recall": 0.9965286387304736,
+        "f1-score": 0.9965273679121353,
+        "support": 4033.0
+      }
+    },
+    "XGBoost": {
+      "Legitimate (0)": {
+        "precision": 0.996969696969697,
+        "recall": 1.0,
+        "f1-score": 0.9984825493171472,
+        "support": 2303.0
+      },
+      "Phishing/Malicious (1)": {
+        "precision": 1.0,
+        "recall": 0.9959537572254336,
+        "f1-score": 0.9979727772951057,
+        "support": 1730.0
+      },
+      "accuracy": 0.9982643193652369,
+      "macro avg": {
+        "precision": 0.9984848484848485,
+        "recall": 0.9979768786127168,
+        "f1-score": 0.9982276633061264,
+        "support": 4033.0
+      },
+      "weighted avg": {
+        "precision": 0.998269579003524,
+        "recall": 0.9982643193652369,
+        "f1-score": 0.9982638769645235,
+        "support": 4033.0
+      }
+    }
+  },
+  "metadata": {
+    "selected_model_name": "XGBoost",
+    "is_prototype_sample_model": true,
+    "dataset_source": "PhiUSIIL Phishing URL Dataset (UCI, CC BY 4.0) - 20,000 stratified sample",
+    "train_records": 15967,
+    "test_records": 4033,
+    "unique_train_domains": 15495,
+    "unique_test_domains": 3868,
+    "test_metrics": {
+      "model": "XGBoost",
+      "accuracy": 0.9983,
+      "precision": 1.0,
+      "recall": 0.996,
+      "f1_score": 0.998,
+      "f1_macro": 0.9982,
+      "roc_auc": 0.9988
+    },
+    "top_features": {
+      "path_length": 0.4964999854564667,
+      "is_https": 0.3366999924182892,
+      "num_special_chars": 0.05510000139474869,
+      "num_digits": 0.04830000177025795,
+      "num_dots": 0.020400000736117363,
+      "suspicious_tld": 0.01759999990463257,
+      "digit_ratio": 0.00839999970048666,
+      "num_subdomains": 0.006599999964237213
+    },
+    "limitations": [
+      "PhiUSIIL legitimate URLs are 100% HTTPS bare root domains (0% with URL paths or queries), whereas phishing entries include HTTP and URL paths.",
+      "Offline test metrics reflect PhiUSIIL distribution; real-world legitimate URLs with paths or HTTP schemes should be cross-checked with threat-intelligence APIs.",
+      "HTTPS alone is never treated as proof of safety."
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+
+# Temporary uploaded or test images
+tmp/
+*.tmp
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/

@@ -1,0 +1,50 @@
+{
+  "raw_total_records": 235795,
+  "null_urls": 0,
+  "duplicates_removed": 425,
+  "dedup_total_records": 235370,
+  "sample_records": 20000,
+  "unique_domains_in_sample": 19363,
+  "class_counts_sample": {
+    "Legitimate": 11459,
+    "Phishing/Malicious": 8541
+  },
+  "dataset_bias_percentages": {
+    "is_https": {
+      "Legitimate": 100.0,
+      "Phishing/Malicious": 48.16
+    },
+    "has_path": {
+      "Legitimate": 0.0,
+      "Phishing/Malicious": 26.43
+    },
+    "has_ip_address": {
+      "Legitimate": 0.0,
+      "Phishing/Malicious": 0.6
+    },
+    "suspicious_tld": {
+      "Legitimate": 1.13,
+      "Phishing/Malicious": 15.6
+    }
+  },
+  "feature_columns": [
+    "url_length",
+    "domain_length",
+    "path_length",
+    "query_length",
+    "num_dots",
+    "num_hyphens",
+    "num_digits",
+    "num_special_chars",
+    "has_ip_address",
+    "is_https",
+    "num_subdomains",
+    "is_shortener",
+    "suspicious_keyword_count",
+    "suspicious_tld",
+    "has_at_symbol",
+    "has_double_slash_redirect",
+    "digit_ratio",
+    "domain_entropy"
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "selected_model": "Linear SVM (Calibrated)",
+  "model_comparison": [
+    {
+      "model": "Multinomial Naive Bayes",
+      "cv_f1_macro": 0.9668,
+      "cv_spam_recall": 0.9286,
+      "test_accuracy": 0.9803,
+      "test_precision_macro": 0.9815,
+      "test_recall_macro": 0.9623,
+      "test_f1_macro": 0.9715,
+      "test_f1_weighted": 0.9801,
+      "test_spam_precision": 0.9837,
+      "test_spam_recall": 0.9292,
+      "test_spam_f1": 0.9557,
+      "test_ham_recall": 0.9954,
+      "test_roc_auc": 0.9959,
+      "test_pr_auc": 0.9898,
+      "best_params": "{\"alpha\": 0.05}"
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_f1_macro": 0.9675,
+      "cv_spam_recall": 0.9508,
+      "test_accuracy": 0.9824,
+      "test_precision_macro": 0.9718,
+      "test_recall_macro": 0.9789,
+      "test_f1_macro": 0.9753,
+      "test_f1_weighted": 0.9825,
+      "test_spam_precision": 0.9518,
+      "test_spam_recall": 0.9723,
+      "test_spam_f1": 0.9619,
+      "test_ham_recall": 0.9854,
+      "test_roc_auc": 0.9965,
+      "test_pr_auc": 0.9939,
+      "best_params": "{\"C\": 5.0, \"class_weight\": \"balanced\"}"
+    },
+    {
+      "model": "Linear SVM (Calibrated)",
+      "cv_f1_macro": 0.9693,
+      "cv_spam_recall": 0.9523,
+      "test_accuracy": 0.9838,
+      "test_precision_macro": 0.9737,
+      "test_recall_macro": 0.9808,
+      "test_f1_macro": 0.9772,
+      "test_f1_weighted": 0.9839,
+      "test_spam_precision": 0.9548,
+      "test_spam_recall": 0.9754,
+      "test_spam_f1": 0.965,
+      "test_ham_recall": 0.9863,
+      "test_roc_auc": 0.9965,
+      "test_pr_auc": 0.9942,
+      "best_params": "{\"C\": 0.5, \"class_weight\": \"balanced\"}"
+    }
+  ],
+  "confusion_matrices": {
+    "Multinomial Naive Bayes": [
+      [
+        1091,
+        5
+      ],
+      [
+        23,
+        302
+      ]
+    ],
+    "Logistic Regression": [
+      [
+        1080,
+        16
+      ],
+      [
+        9,
+        316
+      ]
+    ],
+    "Linear SVM (Calibrated)": [
+      [
+        1081,
+        15
+      ],
+      [
+        8,
+        317
+      ]
+    ]
+  },
+  "classification_reports": {
+    "Multinomial Naive Bayes": {
+      "Legitimate (0)": {
+        "precision": 0.9793536804308797,
+        "recall": 0.9954379562043796,
+        "f1-score": 0.9873303167420815,
+        "support": 1096.0
+      },
+      "Spam (1)": {
+        "precision": 0.9837133550488599,
+        "recall": 0.9292307692307692,
+        "f1-score": 0.9556962025316456,
+        "support": 325.0
+      },
+      "accuracy": 0.9802955665024631,
+      "macro avg": {
+        "precision": 0.9815335177398699,
+        "recall": 0.9623343627175744,
+        "f1-score": 0.9715132596368635,
+        "support": 1421.0
+      },
+      "weighted avg": {
+        "precision": 0.9803507910929794,
+        "recall": 0.9802955665024631,
+        "f1-score": 0.9800952096918412,
+        "support": 1421.0
+      }
+    },
+    "Logistic Regression": {
+      "Legitimate (0)": {
+        "precision": 0.9917355371900827,
+        "recall": 0.9854014598540146,
+        "f1-score": 0.988558352402746,
+        "support": 1096.0
+      },
+      "Spam (1)": {
+        "precision": 0.9518072289156626,
+        "recall": 0.9723076923076923,
+        "f1-score": 0.9619482496194824,
+        "support": 325.0
+      },
+      "accuracy": 0.9824067558057706,
+      "macro avg": {
+        "precision": 0.9717713830528727,
+        "recall": 0.9788545760808535,
+        "f1-score": 0.9752533010111142,
+        "support": 1421.0
+      },
+      "weighted avg": {
+        "precision": 0.9826034469795362,
+        "recall": 0.9824067558057706,
+        "f1-score": 0.9824722979308527,
+        "support": 1421.0
+      }
+    },
+    "Linear SVM (Calibrated)": {
+      "Legitimate (0)": {
+        "precision": 0.992653810835629,
+        "recall": 0.9863138686131386,
+        "f1-score": 0.9894736842105263,
+        "support": 1096.0
+      },
+      "Spam (1)": {
+        "precision": 0.9548192771084337,
+        "recall": 0.9753846153846154,
+        "f1-score": 0.9649923896499238,
+        "support": 325.0
+      },
+      "accuracy": 0.983814215341309,
+      "macro avg": {
+        "precision": 0.9737365439720314,
+        "recall": 0.980849241998877,
+        "f1-score": 0.9772330369302251,
+        "support": 1421.0
+      },
+      "weighted avg": {
+        "precision": 0.9840005923547434,
+        "recall": 0.983814215341309,
+        "f1-score": 0.9838745140963843,
+        "support": 1421.0
+      }
+    }
+  },
+  "out_of_distribution_probe": {
+    "Multinomial Naive Bayes": {
+      "real_smishing_flagged_count": 3,
+      "real_smishing_total": 3,
+      "real_smishing_recall": 1.0,
+      "synthetic_smishing_flagged_count": 16,
+      "synthetic_smishing_total": 19,
+      "synthetic_smishing_recall": 0.8421,
+      "synthetic_ham_correct_count": 0,
+      "synthetic_ham_total": 4
+    },
+    "Logistic Regression": {
+      "real_smishing_flagged_count": 3,
+      "real_smishing_total": 3,
+      "real_smishing_recall": 1.0,
+      "synthetic_smishing_flagged_count": 17,
+      "synthetic_smishing_total": 19,
+      "synthetic_smishing_recall": 0.8947,
+      "synthetic_ham_correct_count": 1,
+      "synthetic_ham_total": 4
+    },
+    "Linear SVM (Calibrated)": {
+      "real_smishing_flagged_count": 3,
+      "real_smishing_total": 3,
+      "real_smishing_recall": 1.0,
+      "synthetic_smishing_flagged_count": 17,
+      "synthetic_smishing_total": 19,
+      "synthetic_smishing_recall": 0.8947,
+      "synthetic_ham_correct_count": 1,
+      "synthetic_ham_total": 4
+    }
+  }
+}

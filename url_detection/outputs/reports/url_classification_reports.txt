@@ -1,0 +1,32 @@
+=== Logistic Regression ===
+                        precision    recall  f1-score   support
+
+        Legitimate (0)     0.9914    1.0000    0.9957      2303
+Phishing/Malicious (1)     1.0000    0.9884    0.9942      1730
+
+              accuracy                         0.9950      4033
+             macro avg     0.9957    0.9942    0.9949      4033
+          weighted avg     0.9951    0.9950    0.9950      4033
+
+
+=== Random Forest ===
+                        precision    recall  f1-score   support
+
+        Legitimate (0)     0.9948    0.9991    0.9970      2303
+Phishing/Malicious (1)     0.9988    0.9931    0.9959      1730
+
+              accuracy                         0.9965      4033
+             macro avg     0.9968    0.9961    0.9965      4033
+          weighted avg     0.9965    0.9965    0.9965      4033
+
+
+=== XGBoost ===
+                        precision    recall  f1-score   support
+
+        Legitimate (0)     0.9970    1.0000    0.9985      2303
+Phishing/Malicious (1)     1.0000    0.9960    0.9980      1730
+
+              accuracy                         0.9983      4033
+             macro avg     0.9985    0.9980    0.9982      4033
+          weighted avg     0.9983    0.9983    0.9983      4033
+

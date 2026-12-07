@@ -1,0 +1,16 @@
+{
+  "group_column": "source_group_id",
+  "total_frames": 3986,
+  "total_videos": 998,
+  "total_groups": 299,
+  "train_frames": 2878,
+  "train_videos": 721,
+  "train_groups": 191,
+  "val_frames": 488,
+  "val_videos": 122,
+  "val_groups": 48,
+  "test_frames": 620,
+  "test_videos": 155,
+  "test_groups": 60,
+  "face_detection_rate": 0.9425
+}
