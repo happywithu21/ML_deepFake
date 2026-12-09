@@ -155,6 +155,183 @@ def _compute_classification_metrics(y_true: np.ndarray, y_prob: np.ndarray, thre
     return metrics
 
 
+def _evaluate_and_save_artifacts(
+    model: Any,
+    test_loader: Any,
+    df_test: pd.DataFrame,
+    device: Any,
+    amp_enabled: bool,
+    cfg: TrainConfig,
+    best_epoch: int | None,
+) -> dict[str, Any]:
+    """Run frame-level and video-level evaluation on test data and save report/graphs."""
+    import torch
+
+    GRAPHS_DIR.mkdir(parents=True, exist_ok=True)
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    model.eval()
+    probs_list: list[float] = []
+    labels_list: list[float] = []
+    with torch.no_grad():
+        for xb, yb in test_loader:
+            xb = xb.to(device, non_blocking=device.type == "cuda")
+            with torch.amp.autocast("cuda", enabled=amp_enabled):
+                logits = model(xb).squeeze(1)
+            probs_list.extend(torch.sigmoid(logits).float().cpu().numpy().tolist())
+            labels_list.extend(yb.cpu().numpy().tolist())
+
+    y_test_true = np.asarray(labels_list, dtype=int)
+    y_test_prob = np.asarray(probs_list, dtype=float)
+
+    frame_metrics = _compute_classification_metrics(y_test_true, y_test_prob, threshold=cfg.video_threshold)
+
+    df_test_eval = df_test.copy()
+    df_test_eval["pred_prob"] = y_test_prob
+    df_test_eval["pred_frame"] = (y_test_prob >= cfg.video_threshold).astype(int)
+
+    agg_spec: dict[str, Any] = {
+        "true_label": ("label", "first"),
+        "mean_prob": ("pred_prob", "mean"),
+        "majority_vote_ratio": ("pred_frame", "mean"),
+    }
+    if "source_category" in df_test_eval.columns:
+        agg_spec["source_category"] = ("source_category", "first")
+
+    video_agg = df_test_eval.groupby("video_id").agg(**agg_spec).reset_index()
+    y_vid_true = video_agg["true_label"].to_numpy(dtype=int)
+    video_mean_metrics = _compute_classification_metrics(
+        y_vid_true, video_agg["mean_prob"].to_numpy(), threshold=cfg.video_threshold
+    )
+    video_majority_metrics = _compute_classification_metrics(
+        y_vid_true, video_agg["majority_vote_ratio"].to_numpy(), threshold=0.50
+    )
+
+    category_breakdown: dict[str, Any] = {}
+    if "source_category" in video_agg.columns:
+        for cat, grp in video_agg.groupby("source_category"):
+            yt = grp["true_label"].to_numpy(dtype=int)
+            yp = (grp["mean_prob"].to_numpy() >= cfg.video_threshold).astype(int)
+            category_breakdown[str(cat)] = {
+                "videos": int(len(grp)),
+                "true_label": int(yt[0]),
+                "correct": int((yt == yp).sum()),
+                "accuracy": round(float((yt == yp).mean()), 4),
+            }
+
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2))
+    for ax, (title, m) in zip(
+        axes,
+        [("Frame-Level Test CM", frame_metrics), ("Video-Level (Mean Prob) CM", video_mean_metrics)],
+    ):
+        cm = np.array(m["confusion_matrix"])
+        sns.heatmap(cm, annot=True, fmt="d", cmap="Blues", cbar=False, xticklabels=["Real", "Fake"], yticklabels=["Real", "Fake"], ax=ax)
+        ax.set_title(f"{title}\nF1={m['f1_score']:.4f} | Acc={m['accuracy']:.4f}")
+        ax.set_xlabel("Predicted")
+        ax.set_ylabel("Actual")
+    fig.tight_layout()
+    fig.savefig(GRAPHS_DIR / "video_confusion_matrices.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+    if len(np.unique(y_vid_true)) == 2:
+        fpr, tpr, _ = roc_curve(y_vid_true, video_agg["mean_prob"].to_numpy())
+        fig, ax = plt.subplots(figsize=(6, 4.5))
+        ax.plot(fpr, tpr, label=f"Video Mean Prob (AUC={video_mean_metrics['roc_auc']:.4f})", linewidth=2)
+        ax.plot([0, 1], [0, 1], "k--", alpha=0.5)
+        ax.set_title("Video-Level ROC Curve")
+        ax.set_xlabel("False Positive Rate")
+        ax.set_ylabel("True Positive Rate")
+        ax.legend()
+        fig.tight_layout()
+        fig.savefig(GRAPHS_DIR / "video_roc_curve.png", dpi=200, bbox_inches="tight")
+        plt.close(fig)
+
+    eval_report = {
+        "backbone": cfg.backbone,
+        "best_epoch": best_epoch,
+        "test_frames": int(len(df_test_eval)),
+        "test_videos": int(len(video_agg)),
+        "frame_level_metrics": frame_metrics,
+        "video_level_mean_prob_metrics": video_mean_metrics,
+        "video_level_majority_vote_metrics": video_majority_metrics,
+        "video_category_breakdown": category_breakdown,
+        "frame_classification_report": classification_report(
+            y_test_true, (y_test_prob >= cfg.video_threshold).astype(int), target_names=["Real (0)", "Fake (1)"], output_dict=True
+        ),
+        "video_classification_report": classification_report(
+            y_vid_true, (video_agg["mean_prob"].to_numpy() >= cfg.video_threshold).astype(int), target_names=["Real (0)", "Fake (1)"], output_dict=True
+        ),
+    }
+    with open(REPORTS_DIR / "video_evaluation_report.json", "w", encoding="utf-8") as fp:
+        json.dump(eval_report, fp, indent=2)
+
+    return eval_report
+
+
+def evaluate_saved_video_model(
+    model_path: Path | str | None = None,
+    config: TrainConfig | None = None,
+) -> dict[str, Any]:
+    """Evaluate an existing saved checkpoint on datasets/processed/test_frames.csv."""
+    cfg = config or TrainConfig()
+    torch, _, DataLoader, _, _ = _require_torch()
+
+    weights_path = Path(model_path) if model_path else (MODELS_DIR / "video_deepfake_model.pt")
+    if not weights_path.exists():
+        raise FileNotFoundError(f"Saved model weights not found at {weights_path}.")
+
+    test_csv = PROCESSED_DIR / "test_frames.csv"
+    if not test_csv.exists():
+        raise FileNotFoundError(f"Missing split file {test_csv}.")
+
+    df_test = pd.read_csv(test_csv)
+    use_cuda = torch.cuda.is_available()
+    device = torch.device("cuda" if use_cuda else "cpu")
+    amp_enabled = bool(cfg.use_amp and use_cuda)
+    workers = cfg.num_workers if use_cuda else 0
+
+    test_loader = DataLoader(
+        FrameDataset(df_test, target_size=cfg.target_size, augment=False),
+        batch_size=cfg.batch_size,
+        shuffle=False,
+        num_workers=workers,
+        pin_memory=use_cuda,
+        persistent_workers=workers > 0,
+    )
+
+    model = build_backbone_model(cfg.backbone, pretrained=False).to(device)
+    model.load_state_dict(torch.load(weights_path, map_location=device, weights_only=True))
+
+    eval_report = _evaluate_and_save_artifacts(
+        model=model,
+        test_loader=test_loader,
+        df_test=df_test,
+        device=device,
+        amp_enabled=amp_enabled,
+        cfg=cfg,
+        best_epoch=None,
+    )
+
+    config_path = MODELS_DIR / "video_model_config.json"
+    if not config_path.exists():
+        MODELS_DIR.mkdir(parents=True, exist_ok=True)
+        with open(config_path, "w", encoding="utf-8") as fp:
+            json.dump(
+                {
+                    "backbone": cfg.backbone,
+                    "target_size": list(cfg.target_size),
+                    "video_threshold": cfg.video_threshold,
+                    "best_epoch": None,
+                    "checkpoint_source": str(weights_path.name),
+                    "note": "Evaluated from existing saved checkpoint; epoch history unavailable.",
+                },
+                fp,
+                indent=2,
+            )
+
+    return eval_report
+
+
 def train_and_evaluate_video_model(config: TrainConfig | None = None) -> dict[str, Any]:
     """Train transfer-learning deepfake model and evaluate frame-level and video-level."""
     cfg = config or TrainConfig()
@@ -292,72 +469,6 @@ def train_and_evaluate_video_model(config: TrainConfig | None = None) -> dict[st
             torch.save(model.state_dict(), best_weights_path)
 
     model.load_state_dict(torch.load(best_weights_path, map_location=device, weights_only=True))
-    y_test_true, y_test_prob, _ = _predict_loader(test_loader)
-
-    # Frame-level evaluation
-    frame_metrics = _compute_classification_metrics(y_test_true, y_test_prob, threshold=cfg.video_threshold)
-
-    # Video-level aggregation (average frame prob & majority vote)
-    df_test_eval = df_test.copy()
-    df_test_eval["pred_prob"] = y_test_prob
-    df_test_eval["pred_frame"] = (y_test_prob >= cfg.video_threshold).astype(int)
-
-    agg_spec: dict[str, Any] = {
-        "true_label": ("label", "first"),
-        "mean_prob": ("pred_prob", "mean"),
-        "majority_vote_ratio": ("pred_frame", "mean"),
-    }
-    if "source_category" in df_test_eval.columns:
-        agg_spec["source_category"] = ("source_category", "first")
-
-    video_agg = df_test_eval.groupby("video_id").agg(**agg_spec).reset_index()
-    y_vid_true = video_agg["true_label"].to_numpy(dtype=int)
-    video_mean_metrics = _compute_classification_metrics(
-        y_vid_true, video_agg["mean_prob"].to_numpy(), threshold=cfg.video_threshold
-    )
-    video_majority_metrics = _compute_classification_metrics(
-        y_vid_true, video_agg["majority_vote_ratio"].to_numpy(), threshold=0.50
-    )
-
-    category_breakdown: dict[str, Any] = {}
-    if "source_category" in video_agg.columns:
-        for cat, grp in video_agg.groupby("source_category"):
-            yt = grp["true_label"].to_numpy(dtype=int)
-            yp = (grp["mean_prob"].to_numpy() >= cfg.video_threshold).astype(int)
-            category_breakdown[str(cat)] = {
-                "videos": int(len(grp)),
-                "true_label": int(yt[0]),
-                "correct": int((yt == yp).sum()),
-                "accuracy": round(float((yt == yp).mean()), 4),
-            }
-
-    # Save confusion matrices & ROC plots
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2))
-    for ax, (title, m) in zip(
-        axes,
-        [("Frame-Level Test CM", frame_metrics), ("Video-Level (Mean Prob) CM", video_mean_metrics)],
-    ):
-        cm = np.array(m["confusion_matrix"])
-        sns.heatmap(cm, annot=True, fmt="d", cmap="Blues", cbar=False, xticklabels=["Real", "Fake"], yticklabels=["Real", "Fake"], ax=ax)
-        ax.set_title(f"{title}\nF1={m['f1_score']:.4f} | Acc={m['accuracy']:.4f}")
-        ax.set_xlabel("Predicted")
-        ax.set_ylabel("Actual")
-    fig.tight_layout()
-    fig.savefig(GRAPHS_DIR / "video_confusion_matrices.png", dpi=200, bbox_inches="tight")
-    plt.close(fig)
-
-    if len(np.unique(y_vid_true)) == 2:
-        fpr, tpr, _ = roc_curve(y_vid_true, video_agg["mean_prob"].to_numpy())
-        fig, ax = plt.subplots(figsize=(6, 4.5))
-        ax.plot(fpr, tpr, label=f"Video Mean Prob (AUC={video_mean_metrics['roc_auc']:.4f})", linewidth=2)
-        ax.plot([0, 1], [0, 1], "k--", alpha=0.5)
-        ax.set_title("Video-Level ROC Curve")
-        ax.set_xlabel("False Positive Rate")
-        ax.set_ylabel("True Positive Rate")
-        ax.legend()
-        fig.tight_layout()
-        fig.savefig(GRAPHS_DIR / "video_roc_curve.png", dpi=200, bbox_inches="tight")
-        plt.close(fig)
 
     model_config_out = {
         "backbone": cfg.backbone,
@@ -372,23 +483,12 @@ def train_and_evaluate_video_model(config: TrainConfig | None = None) -> dict[st
     with open(MODELS_DIR / "video_model_config.json", "w", encoding="utf-8") as fp:
         json.dump(model_config_out, fp, indent=2)
 
-    eval_report = {
-        "backbone": cfg.backbone,
-        "best_epoch": best_epoch,
-        "test_frames": int(len(df_test_eval)),
-        "test_videos": int(len(video_agg)),
-        "frame_level_metrics": frame_metrics,
-        "video_level_mean_prob_metrics": video_mean_metrics,
-        "video_level_majority_vote_metrics": video_majority_metrics,
-        "video_category_breakdown": category_breakdown,
-        "frame_classification_report": classification_report(
-            y_test_true, (y_test_prob >= cfg.video_threshold).astype(int), target_names=["Real (0)", "Fake (1)"], output_dict=True
-        ),
-        "video_classification_report": classification_report(
-            y_vid_true, (video_agg["mean_prob"].to_numpy() >= cfg.video_threshold).astype(int), target_names=["Real (0)", "Fake (1)"], output_dict=True
-        ),
-    }
-    with open(REPORTS_DIR / "video_evaluation_report.json", "w", encoding="utf-8") as fp:
-        json.dump(eval_report, fp, indent=2)
-
-    return eval_report
+    return _evaluate_and_save_artifacts(
+        model=model,
+        test_loader=test_loader,
+        df_test=df_test,
+        device=device,
+        amp_enabled=amp_enabled,
+        cfg=cfg,
+        best_epoch=best_epoch,
+    )

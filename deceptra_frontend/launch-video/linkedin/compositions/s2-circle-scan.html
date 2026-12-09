@@ -1,0 +1,365 @@
+<template id="s2-circle-scan-template">
+  <div data-composition-id="s2-circle-scan" data-width="1920" data-height="1080" data-duration="3.9">
+    <div class="stage">
+      <!-- Left Column: Headline + OrangeBot Inspecting + Evidence Chips -->
+      <div class="left-panel">
+        <div class="pill-danger mono" data-layout-ignore>
+          <span class="pulse-dot"></span>
+          THREAT SCANNER // 01 IMAGE &amp; VIDEO
+        </div>
+        <h2 class="headline serif">
+          Deepfakes Fooled<br />
+          The Eye. Not <span class="lime-mark">Pixels.</span>
+        </h2>
+
+        <!-- Evidence Badges popping right on scan lock (1.45s) -->
+        <div class="evidence-stack">
+          <div class="ev-row ev-1">
+            <span class="ev-dot"></span>
+            <span>0% Camera CMOS Sensor PRNU</span>
+          </div>
+          <div class="ev-row ev-2">
+            <span class="ev-dot"></span>
+            <span>2D-FFT Corneal Specular Mismatch</span>
+          </div>
+        </div>
+
+        <!-- 3D Transparent OrangeBot Inspecting Right Toward Person -->
+        <div class="inspector-bot" data-layout-allow-overlap>
+          <img src="assets/bot-inspect.png" alt="OrangeBot Scanning" />
+          <div class="bot-chip mono" data-layout-ignore>ORANGEBOT VISION LOCK</div>
+        </div>
+      </div>
+
+      <!-- Laser Scanner Link shooting from OrangeBot toward the exact face circle center -->
+      <svg class="laser-link" viewBox="0 0 1920 1080" fill="none" data-layout-allow-overlap>
+        <line
+          class="laser-line"
+          x1="470"
+          y1="690"
+          x2="1478"
+          y2="375"
+          stroke="#D4FA37"
+          stroke-width="4"
+          stroke-dasharray="14 10"
+          stroke-linecap="round"
+        />
+        <circle class="laser-ping" cx="1478" cy="375" r="10" fill="#D4FA37" />
+      </svg>
+
+      <!-- Right Side: Subject Card framed at exact 760:424 ratio so circular reticle locks mathematically DEAD-CENTER on his face! -->
+      <div class="right-subject-card" data-layout-allow-overlap>
+        <div class="portrait-viewport" data-layout-allow-overflow>
+          <img class="subject-img" src="assets/repo-exec.jpg" alt="Suspect Portrait Right Side" />
+
+          <!-- Exact 760x424 SVG Overlay matching natural portrait pixels: man's head center is cx=476, cy=102 -->
+          <svg class="circle-scanner-svg" viewBox="0 0 760 424" preserveAspectRatio="none">
+            <defs>
+              <mask id="faceHoleMask">
+                <rect width="760" height="424" fill="white" />
+                <circle cx="476" cy="104" r="88" fill="black" />
+              </mask>
+              <linearGradient id="radarGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#D4FA37" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#D4FA37" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft dark vignette outside the circular scanner lens so viewer eyes snap to the circle -->
+            <rect class="lens-vignette" width="760" height="424" fill="rgba(14,16,12,0.52)" mask="url(#faceHoleMask)" />
+
+            <!-- Spinning outer tick ring locked at exact face center (476, 104) -->
+            <g class="ring-outer" style="transform-origin: 476px 104px;">
+              <circle cx="476" cy="104" r="98" fill="none" stroke="#D4FA37" stroke-width="2.5" stroke-dasharray="18 10 5 10" />
+            </g>
+
+            <!-- Counter-rotating dashed orbit ring -->
+            <g class="ring-inner" style="transform-origin: 476px 104px;">
+              <circle cx="476" cy="104" r="78" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 8" opacity="0.9" />
+            </g>
+
+            <!-- Active Pie Radar Sweep rotating cleanly inside the face circle -->
+            <g class="radar-wedge" style="transform-origin: 476px 104px;">
+              <path d="M476 104 L476 18 A86 86 0 0 1 550 61 Z" fill="url(#radarGrad)" />
+              <line x1="476" y1="104" x2="476" y2="18" stroke="#D4FA37" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <!-- Biometric eye & face landmark nodes pinned on eyes/nose/chin -->
+            <g class="landmarks">
+              <circle cx="458" cy="96" r="3.8" fill="#D4FA37" />
+              <circle cx="496" cy="94" r="3.8" fill="#D4FA37" />
+              <circle cx="478" cy="116" r="3.8" fill="#D4FA37" />
+              <circle cx="478" cy="142" r="3.8" fill="#DC2626" />
+              <path d="M458 96 L496 94 L478 116 Z" fill="none" stroke="#D4FA37" stroke-width="1.2" opacity="0.7" />
+            </g>
+
+            <!-- Red lock border flashing on detection -->
+            <circle class="lock-ring" cx="476" cy="104" r="88" fill="none" stroke="#DC2626" stroke-width="4" opacity="0" />
+          </svg>
+
+          <!-- Circular Callout Pill right beside the circle -->
+          <div class="circle-tag mono" data-layout-ignore>BIOMETRIC CIRCLE LOCK</div>
+        </div>
+
+        <!-- Card Footer Verdict Bar -->
+        <div class="verdict-footer">
+          <div class="vf-left">
+            <div class="vf-kicker mono" data-layout-ignore>FORENSIC STATUS</div>
+            <div class="vf-text">Diffusion Corneal Raytrace Mismatch</div>
+          </div>
+          <div class="vf-score mono">
+            <span class="score-label" data-layout-ignore>TRUST</span>
+            <span class="score-val">12 / 100</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s2-circle-scan"] .stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background-color: #F4F4EF;
+        background-image:
+          radial-gradient(circle at 76% 42%, rgba(212, 250, 55, 0.25) 0%, transparent 45%),
+          linear-gradient(to right, rgba(20, 21, 19, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(20, 21, 19, 0.04) 1px, transparent 1px);
+        background-size: 100% 100%, 48px 48px, 48px 48px;
+      }
+
+      [data-composition-id="s2-circle-scan"] .left-panel {
+        position: absolute;
+        left: 96px;
+        top: 120px;
+        width: 780px;
+        bottom: 60px;
+        z-index: 10;
+      }
+
+      [data-composition-id="s2-circle-scan"] .pill-danger {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 18px;
+        border-radius: 999px;
+        background: #FFFFFF;
+        border: 2px solid #DC2626;
+        color: #991B1B;
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 24px;
+      }
+
+      [data-composition-id="s2-circle-scan"] .pulse-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background: #DC2626;
+      }
+
+      [data-composition-id="s2-circle-scan"] .headline {
+        font-size: 80px;
+        line-height: 1.02;
+        font-weight: 600;
+        color: #141513;
+        letter-spacing: -0.025em;
+      }
+
+      [data-composition-id="s2-circle-scan"] .lime-mark {
+        display: inline-block;
+        background: #D4FA37;
+        border: 3px solid #141513;
+        padding: 0 18px 4px;
+        box-shadow: 7px 7px 0 #141513;
+      }
+
+      [data-composition-id="s2-circle-scan"] .evidence-stack {
+        margin-top: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      [data-composition-id="s2-circle-scan"] .ev-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        background: #FFFFFF;
+        border: 2px solid #141513;
+        border-radius: 14px;
+        padding: 14px 22px;
+        font-size: 24px;
+        font-weight: 700;
+        color: #141513;
+        box-shadow: 5px 5px 0 rgba(20, 21, 19, 0.14);
+        width: fit-content;
+      }
+
+      [data-composition-id="s2-circle-scan"] .ev-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: #DC2626;
+        flex-shrink: 0;
+      }
+
+      [data-composition-id="s2-circle-scan"] .inspector-bot {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 390px;
+        height: 390px;
+      }
+
+      [data-composition-id="s2-circle-scan"] .inspector-bot img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 20px 26px rgba(20, 21, 19, 0.25));
+      }
+
+      [data-composition-id="s2-circle-scan"] .bot-chip {
+        position: absolute;
+        left: 16px;
+        bottom: 6px;
+        background: #141513;
+        color: #D4FA37;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      [data-composition-id="s2-circle-scan"] .laser-link {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 15;
+        pointer-events: none;
+      }
+
+      /* Card positioned cleanly on the RIGHT side at natural 760:424 = 912x509 aspect ratio */
+      [data-composition-id="s2-circle-scan"] .right-subject-card {
+        position: absolute;
+        right: 84px;
+        top: 190px;
+        width: 918px;
+        background: #141513;
+        border: 3px solid #141513;
+        border-radius: 26px;
+        overflow: hidden;
+        box-shadow: 18px 22px 0 rgba(20, 21, 19, 0.16);
+        z-index: 12;
+      }
+
+      [data-composition-id="s2-circle-scan"] .portrait-viewport {
+        position: relative;
+        width: 912px;
+        height: 509px;
+        overflow: hidden;
+      }
+
+      [data-composition-id="s2-circle-scan"] .subject-img,
+      [data-composition-id="s2-circle-scan"] .circle-scanner-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      [data-composition-id="s2-circle-scan"] .circle-tag {
+        position: absolute;
+        left: 28px;
+        top: 24px;
+        background: #D4FA37;
+        color: #141513;
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 2px solid #141513;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      [data-composition-id="s2-circle-scan"] .verdict-footer {
+        padding: 24px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #141513;
+        color: #FFFFFF;
+        border-top: 2px solid rgba(255, 255, 255, 0.14);
+      }
+
+      [data-composition-id="s2-circle-scan"] .vf-kicker {
+        font-size: 13px;
+        color: #D4FA37;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      [data-composition-id="s2-circle-scan"] .vf-text {
+        font-size: 28px;
+        font-weight: 700;
+      }
+
+      [data-composition-id="s2-circle-scan"] .vf-score {
+        background: #DC2626;
+        color: #FFFFFF;
+        padding: 12px 22px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      [data-composition-id="s2-circle-scan"] .score-label {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        opacity: 0.9;
+      }
+
+      [data-composition-id="s2-circle-scan"] .score-val {
+        font-size: 28px;
+        font-weight: 800;
+      }
+    </style>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // Scene entry at 0s relative
+        tl.fromTo(".pill-danger, .headline, .inspector-bot", { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.4, ease: "power3.out" }, 0);
+        tl.fromTo(".right-subject-card", { x: 80, scale: 0.94, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.05);
+
+        // Gentle hover of OrangeBot inspector + dashed beam trace
+        tl.to(".inspector-bot", { y: -12, duration: 1.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.1);
+        tl.fromTo(".laser-line", { opacity: 0, strokeDashoffset: 120 }, { opacity: 0.95, strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, 0.35);
+
+        // Continuous Circular Biometric Scan rotation locked at exact face center (476, 104)
+        tl.to(".ring-outer", { rotation: 210, duration: 3.8, ease: "none" }, 0);
+        tl.to(".ring-inner", { rotation: -240, duration: 3.8, ease: "none" }, 0);
+        tl.to(".radar-wedge", { rotation: 640, duration: 3.8, ease: "none" }, 0);
+
+        // Subtle zoom centered on face circle
+        tl.fromTo(".portrait-viewport > img, .circle-scanner-svg", { scale: 1, transformOrigin: "62% 24%" }, { scale: 1.12, transformOrigin: "62% 24%", duration: 3.4, ease: "sine.inOut" }, 0.3);
+
+        // Detection lock & evidence badges snap crisply right at 1.15s - 1.35s!
+        tl.set(".ev-1, .ev-2", { opacity: 0 }, 0);
+        tl.fromTo(".landmarks", { opacity: 0, scale: 0.7, transformOrigin: "476px 104px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.95);
+        tl.to(".lock-ring", { opacity: 1, duration: 0.18 }, 1.1);
+        tl.fromTo(".vf-score", { scale: 0.8, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 1.1);
+        tl.fromTo(".ev-1", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 1.15);
+        tl.fromTo(".ev-2", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 1.32);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s2-circle-scan"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>DECEPTRA AI — Official Launch Reel (Instagram 9:16)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #F4F4EF;
+        --ink: #141513;
+        --muted: #5C5F58;
+        --lime: #D4FA37;
+        --crimson: #DC2626;
+        --emerald: #16A34A;
+        --font-serif: "Newsreader", Georgia, serif;
+        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(circle at 20% 24%, rgba(212, 250, 55, 0.34) 0%, transparent 46%),
+          radial-gradient(circle at 80% 70%, rgba(240, 138, 36, 0.16) 0%, transparent 45%),
+          linear-gradient(to right, rgba(20, 21, 19, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(20, 21, 19, 0.04) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Strictly respects Instagram Reels & Shorts Safe Zone: Top > 14% (>= 278px HUD / 350px content), Bottom 35% (clear above y=1235), Sides >= 104px */
+      .reel-safe {
+        padding: 350px 116px 685px 104px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+
+      .serif {
+        font-family: var(--font-serif);
+        letter-spacing: -0.025em;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .lime-mark {
+        background: var(--lime);
+        color: var(--ink);
+        padding: 3px 16px;
+        border: 2px solid var(--ink);
+        display: inline-block;
+        box-shadow: 5px 5px 0 var(--ink);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1.5px solid rgba(20, 21, 19, 0.16);
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.85);
+        border: 2px solid var(--ink);
+        border-radius: 18px;
+        box-shadow: 10px 10px 0 rgba(20, 21, 19, 0.12);
+        overflow: hidden;
+      }
+
+      #reel-hud {
+        position: absolute;
+        top: 278px;
+        left: 104px;
+        right: 120px;
+        bottom: auto;
+        width: auto;
+        height: 44px;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+
+      .bar-bg {
+        width: 180px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(20, 21, 19, 0.14);
+        overflow: hidden;
+      }
+
+      .bar-fg {
+        width: 100%;
+        height: 100%;
+        background: var(--ink);
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="24"
+      data-width="1080"
+      data-height="1920"
+    >
+      <audio id="soundtrack" src="assets/soundtrack.webm" data-start="0" data-duration="24" data-volume="0.9"></audio>
+
+      <!-- Minimal HUD Safely Inside Top Margin (Below Top 14% Overlap) -->
+      <div id="reel-hud" class="clip" data-start="0" data-duration="21" data-track-index="4">
+        <span class="pill" style="font-size: 14px;">
+          <span style="width: 9px; height: 9px; border-radius: 999px; background: #D4FA37; border: 1.5px solid #141513;"></span>
+          DECEPTRA AI
+        </span>
+        <div class="bar-bg"><div id="ig-progress" class="bar-fg"></div></div>
+      </div>
+
+      <!-- SCENE 1 (0.0 - 2.8s): MOBILE HOOK -->
+      <section id="ig-1" class="clip reel-safe" data-start="0" data-duration="2.8" data-track-index="0">
+        <span class="pill" style="align-self: flex-start; border-color: #DC2626; margin-bottom: 16px;">
+          <span style="width: 9px; height: 9px; border-radius: 999px; background: #DC2626;"></span>
+          DEEPFAKE ALERT
+        </span>
+        <h1 id="ig1-h" class="serif" style="font-size: 74px; line-height: 1.03; font-weight: 600; margin-bottom: 22px;">
+          Seeing Is<br />
+          No Longer<br />
+          <span class="lime-mark" style="margin-top: 8px;">Believing.</span>
+        </h1>
+        <div
+          id="ig1-box"
+          class="card"
+          data-layout-allow-overflow
+          style="position: relative; height: 465px; background: #141513;"
+        >
+          <img id="ig1-img" src="assets/repo-exec.jpg" alt="Suspect Portrait" style="width: 100%; height: 100%; object-fit: cover;" />
+          <div id="ig1-laser" style="position: absolute; left: 0; right: 0; top: 0; height: 5px; background: #D4FA37; box-shadow: 0 0 24px #D4FA37;"></div>
+          <div style="position: absolute; bottom: 20px; left: 20px; right: 20px; background: rgba(20,21,19,0.92); color: #fff; padding: 14px 18px; border-radius: 10px; border: 1.5px solid #DC2626; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div class="mono" style="font-size: 12px; color: #FCA5A5;">2D-FFT + PRNU CHECK</div>
+              <div style="font-size: 19px; font-weight: 700;">Synthetic Diffusion Match</div>
+            </div>
+            <span class="mono" style="background: #DC2626; padding: 6px 12px; border-radius: 6px; font-size: 20px; font-weight: 800;">12/100</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2 (2.8 - 6.2s): 3 DECEPTIONS -->
+      <section id="ig-2" class="clip reel-safe" data-start="2.8" data-duration="3.4" data-track-index="0">
+        <h2 class="serif" style="font-size: 56px; line-height: 1.05; font-weight: 600; margin-bottom: 22px;">
+          AI Fakes Hit <span class="lime-mark">Every Feed.</span>
+        </h2>
+
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div id="ig2-c1" class="card" style="display: flex; height: 196px;">
+            <img src="assets/repo-identity.jpg" alt="Face" style="width: 220px; height: 100%; object-fit: cover;" />
+            <div style="padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px;">
+              <span class="mono" style="font-size: 13px; color: var(--crimson); font-weight: 800;">01 // IMAGE</span>
+              <div style="font-size: 24px; font-weight: 700;">Fake KYC &amp; Portraits</div>
+              <div style="font-size: 16px; color: var(--muted);">Catches missing CMOS sensor noise.</div>
+            </div>
+          </div>
+
+          <div id="ig2-c2" class="card" style="display: flex; height: 196px;">
+            <img src="assets/repo-voice.jpg" alt="Voice" style="width: 220px; height: 100%; object-fit: cover;" />
+            <div style="padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px;">
+              <span class="mono" style="font-size: 13px; color: var(--crimson); font-weight: 800;">02 // AUDIO</span>
+              <div style="font-size: 24px; font-weight: 700;">Cloned CEO Calls</div>
+              <div style="font-size: 16px; color: var(--muted);">Detects vocoder &lt; 0.002% jitter.</div>
+            </div>
+          </div>
+
+          <div id="ig2-c3" class="card" style="display: flex; height: 196px;">
+            <img src="assets/repo-briefing.jpg" alt="Video" style="width: 220px; height: 100%; object-fit: cover;" />
+            <div style="padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px;">
+              <span class="mono" style="font-size: 13px; color: var(--crimson); font-weight: 800;">03 // VIDEO &amp; SCAM</span>
+              <div style="font-size: 24px; font-weight: 700;">Lip-Sync + Phish Links</div>
+              <div style="font-size: 16px; color: var(--muted);">Flags optical warp + spoofs.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3 (6.2 - 10.2s): MEET ORANGEBOT 3D HERO -->
+      <section id="ig-3" class="clip reel-safe" data-start="6.2" data-duration="4.0" data-track-index="0">
+        <span class="pill" style="align-self: flex-start; margin-bottom: 14px;">MEET YOUR FORENSIC SENTINEL</span>
+        <h2 class="serif" style="font-size: 56px; line-height: 1.05; font-weight: 600; margin-bottom: 20px;">
+          Interactive 3D <span class="lime-mark">OrangeBot.</span>
+        </h2>
+        <div id="ig3-frame" class="card" data-layout-allow-overflow style="height: 620px; background: #F4F4EF;">
+          <img id="ig3-img" src="assets/site-hero-portrait.png" alt="OrangeBot Hero" style="width: 100%; height: 100%; object-fit: contain; object-position: center;" />
+        </div>
+      </section>
+
+      <!-- SCENE 4 (10.2 - 14.5s): GLASSMORPHISM GRAPHS -->
+      <section id="ig-4" class="clip reel-safe" data-start="10.2" data-duration="4.3" data-track-index="0">
+        <span class="pill" style="align-self: flex-start; margin-bottom: 14px;">LIVE DETECTION TELEMETRY</span>
+        <h2 class="serif" style="font-size: 54px; line-height: 1.06; font-weight: 600; margin-bottom: 18px;">
+          Frosted Glass <span class="lime-mark">Precision.</span>
+        </h2>
+        <div id="ig4-frame" class="card" data-layout-allow-overflow style="height: 520px; background: #F4F4EF;">
+          <img id="ig4-img" src="assets/site-preview-graphs.png" alt="Telemetry Graphs" style="width: 100%; height: 100%; object-fit: contain; object-position: center;" />
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+          <div class="card" style="padding: 14px; text-align: center;">
+            <div class="mono" style="font-size: 13px; color: var(--muted);">CONFIDENCE</div>
+            <div class="serif" style="font-size: 36px; font-weight: 700; color: var(--emerald);">97.4%</div>
+          </div>
+          <div class="card" style="padding: 14px; text-align: center;">
+            <div class="mono" style="font-size: 13px; color: var(--muted);">TARGET SPEED</div>
+            <div class="serif" style="font-size: 36px; font-weight: 700;">&lt; 120ms</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5 (14.5 - 18.0s): PHISHING CATCH + A4 PDF DOSSIER -->
+      <section id="ig-5" class="clip reel-safe" data-start="14.5" data-duration="3.5" data-track-index="0">
+        <h2 class="serif" style="font-size: 60px; line-height: 1.05; font-weight: 600; margin-bottom: 24px;">
+          Stop Scams &amp; Export <span class="lime-mark">Clean Proof.</span>
+        </h2>
+
+        <div id="ig5-scam" class="card" style="padding: 26px; margin-bottom: 22px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+            <span class="mono" style="background: #FEE2E2; color: #991B1B; padding: 4px 10px; font-size: 13px; font-weight: 800; border: 1px solid #DC2626;">CRITICAL PHISH</span>
+            <span class="mono" style="color: var(--crimson); font-weight: 800; font-size: 18px;">RISK 98 / 100</span>
+          </div>
+          <div class="mono" style="font-size: 17px; line-height: 1.5; background: #F7F7F4; padding: 16px; border-radius: 8px; border: 1px solid #141513;">
+            Immediately visit <span style="background: #D4FA37; padding: 1px 6px; font-weight: 800;">chase-security-verify92.com</span> to freeze funds.
+          </div>
+        </div>
+
+        <div id="ig5-pdf" class="card" style="padding: 26px; background: #141513; color: #FFFFFF;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <span class="mono" style="color: #D4FA37; font-size: 14px; font-weight: 700;">1-CLICK A4 PDF DOSSIER</span>
+            <span class="mono" style="background: #D4FA37; color: #141513; padding: 4px 10px; font-size: 13px; font-weight: 800; border-radius: 4px;">ISO/IEC 27037</span>
+          </div>
+          <div class="serif" style="font-size: 32px; font-weight: 600; margin-bottom: 10px;">
+            SHA-256 Chain-of-Custody Locked
+          </div>
+          <div class="mono" style="font-size: 14px; color: #C4C7BF;">
+            hash: 9f86d081884c7d659a2feaa0c55ad0... • AUTH 94%
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 6 (18.0 - 21.0s): ASK ORANGEBOT COPILOT -->
+      <section id="ig-6" class="clip reel-safe" data-start="18.0" data-duration="3.0" data-track-index="0">
+        <span class="pill" style="align-self: flex-start; margin-bottom: 14px;">BUILT-IN WEBSITE GUIDE</span>
+        <h2 class="serif" style="font-size: 54px; line-height: 1.05; font-weight: 600; margin-bottom: 20px;">
+          Ask Simply. <span class="lime-mark">Scan Faster.</span>
+        </h2>
+        <div id="ig6-frame" class="card" data-layout-allow-overflow style="height: 600px; background: #F4F4EF;">
+          <img id="ig6-img" src="assets/site-chatbot.png" alt="OrangeBot Guide" style="width: 100%; height: 100%; object-fit: contain; object-position: center;" />
+        </div>
+      </section>
+
+      <!-- SCENE 7 (21.0 - 24.0s): CALM END CARD -->
+      <section
+        id="ig-7"
+        class="clip reel-safe"
+        data-start="21.0"
+        data-duration="3.0"
+        data-track-index="0"
+        style="align-items: center; text-align: center; justify-content: center;"
+      >
+        <div
+          id="ig7-logo"
+          class="card"
+          style="padding: 16px 32px; display: inline-flex; align-items: center; gap: 16px; margin-bottom: 36px;"
+        >
+          <svg width="48" height="48" viewBox="0 0 36 36" fill="none">
+            <path d="M3 5C3 3.9 3.9 3 5 3H25C30 3 33 6 33 11V31C33 32.1 32.1 33 31 33H5C3.9 33 3 32.1 3 31V5Z" fill="#141513" />
+            <path d="M9 8H19.5C24.8 8 28.5 12 28.5 18C28.5 24 24.8 28 19.5 28H9V8Z" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" />
+            <line x1="13" y1="12" x2="13" y2="24" stroke="#D4FA37" stroke-width="2" stroke-linecap="round" />
+            <path d="M15.5 22.5L23.5 13.5" stroke="#D4FA37" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="19.5" cy="18" r="2.3" fill="#D4FA37" />
+          </svg>
+          <span style="font-size: 36px; font-weight: 800;">
+            Deceptra <span style="background: #D4FA37; border: 1.5px solid #141513; padding: 2px 10px; font-family: var(--font-mono); font-size: 18px; border-radius: 6px;">AI</span>
+          </span>
+        </div>
+
+        <h2 id="ig7-tag" class="serif" style="font-size: 78px; line-height: 1.05; font-weight: 600; margin-bottom: 36px;">
+          Detect Deception.<br />
+          <span class="lime-mark" style="margin-top: 12px;">Reveal the Truth.</span>
+        </h2>
+
+        <div
+          id="ig7-cta"
+          class="mono"
+          style="background: #141513; color: #FFFFFF; padding: 20px 36px; border-radius: 999px; font-size: 24px; font-weight: 700;"
+        >
+          TRY <span style="color: #D4FA37;">DECEPTRA.AI</span> NOW
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#ig-progress", { scaleX: 0 }, { scaleX: 1, duration: 21, ease: "none" }, 0);
+
+      // Scene 1 (0 -> 2.8s)
+      tl.fromTo("#ig1-h", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0);
+      tl.fromTo("#ig1-box", { scale: 0.96, opacity: 0.7 }, { scale: 1, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.1);
+      tl.fromTo("#ig1-img", { scale: 1.08 }, { scale: 1.0, duration: 2.7, ease: "none" }, 0);
+      tl.fromTo("#ig1-laser", { y: 30 }, { y: 490, duration: 2.2, ease: "power1.inOut" }, 0.15);
+
+      // Scene 2 (2.8 -> 6.2s)
+      tl.fromTo("#ig2-c1", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 2.9);
+      tl.fromTo("#ig2-c2", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 3.4);
+      tl.fromTo("#ig2-c3", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 3.9);
+
+      // Scene 3 (6.2 -> 10.2s)
+      tl.fromTo("#ig3-frame", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 6.2);
+      tl.fromTo("#ig3-img", { scale: 1.0 }, { scale: 1.07, duration: 3.9, ease: "none" }, 6.25);
+
+      // Scene 4 (10.2 -> 14.5s)
+      tl.fromTo("#ig4-frame", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 10.2);
+      tl.fromTo("#ig4-img", { scale: 1.04 }, { scale: 1.12, x: -32, duration: 4.1, ease: "none" }, 10.25);
+
+      // Scene 5 (14.5 -> 18.0s)
+      tl.fromTo("#ig5-scam", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 14.5);
+      tl.fromTo("#ig5-pdf", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 15.1);
+
+      // Scene 6 (18.0 -> 21.0s)
+      tl.fromTo("#ig6-frame", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 18.0);
+      tl.fromTo("#ig6-img", { scale: 1.02 }, { scale: 1.08, duration: 2.9, ease: "none" }, 18.05);
+
+      // Scene 7 (21.0 -> 24.0s)
+      tl.fromTo("#ig7-logo", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 21.0);
+      tl.fromTo("#ig7-tag", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 21.15);
+      tl.fromTo("#ig7-cta", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.5)" }, 21.4);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

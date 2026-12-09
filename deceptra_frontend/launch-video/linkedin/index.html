@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>DECEPTRA AI — Official LinkedIn Launch Film (16:9)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --font-serif: "Newsreader", Georgia, serif;
+        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #F4F4EF;
+        color: #141513;
+        font-family: var(--font-sans);
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .serif {
+        font-family: var(--font-serif);
+        letter-spacing: -0.025em;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="24"
+      data-width="1920"
+      data-height="1080"
+    >
+      <audio
+        id="soundtrack"
+        src="assets/soundtrack.webm"
+        data-start="0"
+        data-duration="24"
+        data-volume="0.92"
+      ></audio>
+
+      <!-- Modular Motion Graphics Sub-Compositions (24.0s total) -->
+      <div
+        id="c-s1"
+        class="clip"
+        data-composition-id="s1-intro"
+        data-composition-src="compositions/s1-intro.html"
+        data-start="0"
+        data-duration="3.5"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="c-s2"
+        class="clip"
+        data-composition-id="s2-circle-scan"
+        data-composition-src="compositions/s2-circle-scan.html"
+        data-start="3.5"
+        data-duration="3.9"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="c-s3"
+        class="clip"
+        data-composition-id="s3-workspace"
+        data-composition-src="compositions/s3-workspace.html"
+        data-start="7.4"
+        data-duration="4.0"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="c-s4"
+        class="clip"
+        data-composition-id="s4-verdict-pillars"
+        data-composition-src="compositions/s4-verdict-pillars.html"
+        data-start="11.4"
+        data-duration="3.6"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="c-s5"
+        class="clip"
+        data-composition-id="s5-telemetry"
+        data-composition-src="compositions/s5-telemetry.html"
+        data-start="15.0"
+        data-duration="3.2"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="c-s6"
+        class="clip"
+        data-composition-id="s6-copilot-pdf"
+        data-composition-src="compositions/s6-copilot-pdf.html"
+        data-start="18.2"
+        data-duration="3.0"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="c-s7"
+        class="clip"
+        data-composition-id="s7-finale"
+        data-composition-src="compositions/s7-finale.html"
+        data-start="21.2"
+        data-duration="2.8"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="c-hud"
+        class="clip"
+        data-composition-id="hud"
+        data-composition-src="compositions/hud.html"
+        data-start="0"
+        data-duration="21.2"
+        data-track-index="2"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 40; pointer-events: none;"
+      ></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+
+      // Crisp cross-cut motion cues between mounted scenes
+      mainTl.fromTo("#c-s2", { scale: 1.03, opacity: 0.7 }, { scale: 1, opacity: 1, duration: 0.25, ease: "power2.out" }, 3.5);
+      mainTl.fromTo("#c-s6", { y: 40, opacity: 0.6 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 18.2);
+      mainTl.fromTo("#c-s7", { scale: 0.98, opacity: 0.7 }, { scale: 1, opacity: 1, duration: 0.35, ease: "power2.out" }, 21.2);
+
+      window.__timelines["main"] = mainTl;
+      mainTl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "backbone": "mobilenet_v2",
+  "target_size": [
+    224,
+    224
+  ],
+  "video_threshold": 0.5,
+  "best_epoch": null,
+  "checkpoint_source": "video_deepfake_model.pt",
+  "note": "Evaluated from existing saved checkpoint; epoch history unavailable."
+}

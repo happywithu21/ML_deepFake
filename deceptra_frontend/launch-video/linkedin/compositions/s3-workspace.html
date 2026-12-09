@@ -1,0 +1,470 @@
+<template id="s3-workspace-template">
+  <div data-composition-id="s3-workspace" data-width="1920" data-height="1080" data-duration="4.0">
+    <div class="stage">
+      <!-- Left Pitch + Interactive OrangeBot Cheer -->
+      <div class="left-col">
+        <div class="tag-pill mono" data-layout-ignore>MULTIMODAL WORKSPACE</div>
+        <h2 class="serif title">
+          Four Engines.<br />
+          One <span class="lime-mark">Click.</span>
+        </h2>
+        <p class="lead">Drop video, audio, portraits, or links. Zero manual thresholds.</p>
+
+        <div class="bot-duo" data-layout-allow-overlap>
+          <img class="bot-wink" src="assets/bot-wink.png" alt="OrangeBot Wink" />
+          <img class="bot-excited" src="assets/bot-excited.png" alt="OrangeBot Excited" />
+        </div>
+      </div>
+
+      <!-- Right: Brag-Style 3D-Perspective Native Vector UI Stage -->
+      <div class="perspective-wrap" data-layout-allow-overlap>
+        <div class="studio-window">
+          <!-- Browser Chrome -->
+          <div class="chrome-top">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="addr mono" data-layout-ignore>app.deceptra.ai/studio</div>
+            <div class="status-pill mono" data-layout-ignore>LIVE CORE v4.2</div>
+          </div>
+
+          <!-- Studio Workspace Body -->
+          <div class="ws-body">
+            <div class="file-row">
+              <div class="file-meta">
+                <div class="file-icon mono" data-layout-ignore>MP4</div>
+                <div>
+                  <div class="file-name">ceo_wire_request.mp4</div>
+                  <div class="file-sub mono" data-layout-ignore>VIDEO + AUDIO + METADATA • 18.4 MB</div>
+                </div>
+              </div>
+              <div class="scan-btn">
+                <span>Run Multimodal Audit</span>
+                <span class="btn-ring" data-layout-allow-overlap></span>
+              </div>
+            </div>
+
+            <!-- Live Animated Waveform + Spectral Progress -->
+            <div class="wave-panel">
+              <div class="wave-header mono" data-layout-ignore>
+                <span>VOCODER &amp; PRNU SPECTROGRAM</span>
+                <span class="pct-label">CALIBRATING...</span>
+              </div>
+              <div class="wave-bars">
+                <span class="wb"></span><span class="wb"></span><span class="wb"></span><span class="wb"></span>
+                <span class="wb"></span><span class="wb"></span><span class="wb"></span><span class="wb"></span>
+                <span class="wb"></span><span class="wb"></span><span class="wb"></span><span class="wb"></span>
+                <span class="wb"></span><span class="wb"></span><span class="wb"></span><span class="wb"></span>
+                <span class="wb"></span><span class="wb"></span><span class="wb"></span><span class="wb"></span>
+              </div>
+              <div class="prog-track"><div class="prog-fill"></div></div>
+            </div>
+
+            <!-- Two Live Result Sub-Panels -->
+            <div class="mini-results">
+              <div class="mr-card">
+                <div class="mr-lbl mono" data-layout-ignore>VOICE JITTER</div>
+                <div class="mr-val" style="color: #DC2626;">0.0018% Flagged</div>
+              </div>
+              <div class="mr-card">
+                <div class="mr-lbl mono" data-layout-ignore>PRNU CAMERA NOISE</div>
+                <div class="mr-val" style="color: #DC2626;">Absent (Synthetic)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brag-style Tilted Sticker Verdict Popup + Sparkles (appears on click complete at t=2.0s!) -->
+        <div class="sticker-pop" data-layout-allow-overlap>
+          <span class="st-badge mono" data-layout-ignore>ALERT LOCKED</span>
+          <span class="st-main">Synthetic Voice + Lip Warp!</span>
+        </div>
+
+        <svg class="sparkles" viewBox="0 0 240 240" width="240" height="240" data-layout-allow-overlap>
+          <circle cx="40" cy="40" r="8" fill="#D4FA37" stroke="#141513" stroke-width="3" />
+          <circle cx="205" cy="55" r="10" fill="#F08A24" stroke="#141513" stroke-width="3" />
+          <circle cx="190" cy="195" r="7" fill="#D4FA37" stroke="#141513" stroke-width="3" />
+          <path d="M55 180 L65 162 L75 180 L93 190 L75 200 L65 218 L55 200 L37 190 Z" fill="#D4FA37" stroke="#141513" stroke-width="2.5" />
+        </svg>
+
+        <!-- Animated macOS Vector Pointer -->
+        <div class="cursor" data-layout-allow-overlap>
+          <svg width="42" height="42" viewBox="0 0 28 28">
+            <path d="M4 2L22 14L13 15.5L17 24L13.5 25.5L9.5 17L4 21V2Z" fill="#FFFFFF" stroke="#141513" stroke-width="2.2" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s3-workspace"] .stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background-color: #F4F4EF;
+        background-image:
+          radial-gradient(circle at 65% 50%, rgba(212, 250, 55, 0.34) 0%, transparent 48%),
+          linear-gradient(to right, rgba(20, 21, 19, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(20, 21, 19, 0.04) 1px, transparent 1px);
+        background-size: 100% 100%, 48px 48px, 48px 48px;
+      }
+
+      [data-composition-id="s3-workspace"] .left-col {
+        position: absolute;
+        left: 96px;
+        top: 130px;
+        bottom: 40px;
+        width: 580px;
+        z-index: 10;
+      }
+
+      [data-composition-id="s3-workspace"] .tag-pill {
+        display: inline-block;
+        padding: 9px 18px;
+        border-radius: 999px;
+        background: #FFFFFF;
+        border: 2px solid #141513;
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 24px;
+      }
+
+      [data-composition-id="s3-workspace"] .title {
+        font-size: 84px;
+        line-height: 1.02;
+        font-weight: 600;
+        color: #141513;
+      }
+
+      [data-composition-id="s3-workspace"] .lime-mark {
+        display: inline-block;
+        background: #D4FA37;
+        border: 3px solid #141513;
+        padding: 0 20px 6px;
+        box-shadow: 7px 7px 0 #141513;
+      }
+
+      [data-composition-id="s3-workspace"] .lead {
+        margin-top: 26px;
+        font-size: 28px;
+        color: #2B2D28;
+        line-height: 1.4;
+      }
+
+      [data-composition-id="s3-workspace"] .bot-duo {
+        position: absolute;
+        left: 20px;
+        bottom: 10px;
+        width: 390px;
+        height: 390px;
+      }
+
+      [data-composition-id="s3-workspace"] .bot-duo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 20px 28px rgba(20, 21, 19, 0.24));
+      }
+
+      [data-composition-id="s3-workspace"] .bot-excited {
+        opacity: 0;
+      }
+
+      [data-composition-id="s3-workspace"] .perspective-wrap {
+        position: absolute;
+        right: 84px;
+        top: 155px;
+        width: 1120px;
+        height: 740px;
+        perspective: 1400px;
+        z-index: 12;
+      }
+
+      [data-composition-id="s3-workspace"] .studio-window {
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(18px);
+        border: 3px solid #141513;
+        border-radius: 26px;
+        box-shadow: 24px 28px 0 rgba(20, 21, 19, 0.16);
+        overflow: hidden;
+        transform-origin: center center;
+      }
+
+      [data-composition-id="s3-workspace"] .chrome-top {
+        height: 58px;
+        background: #F4F4EF;
+        border-bottom: 2px solid #141513;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      [data-composition-id="s3-workspace"] .dots {
+        display: flex;
+        gap: 9px;
+      }
+
+      [data-composition-id="s3-workspace"] .dots span {
+        width: 13px;
+        height: 13px;
+        border-radius: 999px;
+        background: #141513;
+        opacity: 0.28;
+      }
+
+      [data-composition-id="s3-workspace"] .addr {
+        background: #FFFFFF;
+        border: 1.5px solid rgba(20, 21, 19, 0.2);
+        padding: 6px 24px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      [data-composition-id="s3-workspace"] .status-pill {
+        background: #D4FA37;
+        border: 1.5px solid #141513;
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      [data-composition-id="s3-workspace"] .ws-body {
+        padding: 34px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+      }
+
+      [data-composition-id="s3-workspace"] .file-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #FFFFFF;
+        border: 2px solid #141513;
+        border-radius: 18px;
+        padding: 20px 26px;
+      }
+
+      [data-composition-id="s3-workspace"] .file-meta {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      [data-composition-id="s3-workspace"] .file-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+        background: #141513;
+        color: #D4FA37;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 16px;
+      }
+
+      [data-composition-id="s3-workspace"] .file-name {
+        font-size: 26px;
+        font-weight: 700;
+        color: #141513;
+      }
+
+      [data-composition-id="s3-workspace"] .file-sub {
+        font-size: 14px;
+        color: #5C5F58;
+        font-weight: 600;
+      }
+
+      [data-composition-id="s3-workspace"] .scan-btn {
+        position: relative;
+        background: #D4FA37;
+        color: #141513;
+        border: 2.5px solid #141513;
+        padding: 16px 28px;
+        border-radius: 999px;
+        font-size: 22px;
+        font-weight: 800;
+        box-shadow: 5px 5px 0 #141513;
+      }
+
+      [data-composition-id="s3-workspace"] .btn-ring {
+        position: absolute;
+        inset: -8px;
+        border-radius: 999px;
+        border: 3px solid #D4FA37;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      [data-composition-id="s3-workspace"] .wave-panel {
+        background: #141513;
+        color: #FFFFFF;
+        border-radius: 18px;
+        padding: 24px 28px;
+      }
+
+      [data-composition-id="s3-workspace"] .wave-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        color: #D4FA37;
+        font-weight: 700;
+        margin-bottom: 18px;
+      }
+
+      [data-composition-id="s3-workspace"] .wave-bars {
+        height: 110px;
+        display: flex;
+        align-items: flex-end;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      [data-composition-id="s3-workspace"] .wb {
+        flex: 1;
+        height: 100%;
+        border-radius: 6px;
+        background: linear-gradient(180deg, #D4FA37, #F08A24);
+        transform-origin: bottom center;
+      }
+
+      [data-composition-id="s3-workspace"] .prog-track {
+        height: 10px;
+        background: rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      [data-composition-id="s3-workspace"] .prog-fill {
+        width: 100%;
+        height: 100%;
+        background: #D4FA37;
+        transform-origin: left center;
+      }
+
+      [data-composition-id="s3-workspace"] .mini-results {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      [data-composition-id="s3-workspace"] .mr-card {
+        background: #FFFFFF;
+        border: 2px solid #141513;
+        border-radius: 16px;
+        padding: 20px 24px;
+      }
+
+      [data-composition-id="s3-workspace"] .mr-lbl {
+        font-size: 13px;
+        color: #5C5F58;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      [data-composition-id="s3-workspace"] .mr-val {
+        font-size: 28px;
+        font-weight: 800;
+      }
+
+      [data-composition-id="s3-workspace"] .sticker-pop {
+        position: absolute;
+        right: -24px;
+        bottom: 64px;
+        background: #D4FA37;
+        color: #141513;
+        border: 3px solid #141513;
+        border-radius: 20px;
+        padding: 18px 28px;
+        box-shadow: 10px 10px 0 #141513;
+        transform: rotate(-4deg);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        opacity: 0;
+        z-index: 20;
+      }
+
+      [data-composition-id="s3-workspace"] .st-badge {
+        font-size: 13px;
+        font-weight: 800;
+        color: #DC2626;
+      }
+
+      [data-composition-id="s3-workspace"] .st-main {
+        font-size: 30px;
+        font-weight: 800;
+      }
+
+      [data-composition-id="s3-workspace"] .sparkles {
+        position: absolute;
+        right: -64px;
+        bottom: 18px;
+        opacity: 0;
+        z-index: 25;
+        pointer-events: none;
+      }
+
+      [data-composition-id="s3-workspace"] .cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 30;
+        pointer-events: none;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+      }
+    </style>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // Scene entry & 3D straighten
+        tl.fromTo(".left-col > *", { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.4, ease: "power3.out" }, 0);
+        tl.fromTo(
+          ".studio-window",
+          { rotationY: -9, rotationX: 4, scale: 0.9, opacity: 0 },
+          { rotationY: -2, rotationX: 1, scale: 1, opacity: 1, duration: 0.65, ease: "power3.out" },
+          0
+        );
+
+        // Animate audio waveform bars deterministically across the scene
+        const bars = document.querySelectorAll(".wb");
+        bars.forEach((b, idx) => {
+          const h1 = 0.22 + ((idx * 37) % 65) / 100;
+          const h2 = 0.28 + ((idx * 53 + 17) % 68) / 100;
+          tl.fromTo(b, { scaleY: h1 }, { scaleY: h2, duration: 0.35, yoyo: true, repeat: 8, ease: "sine.inOut" }, (idx % 5) * 0.05);
+        });
+
+        // Cursor flies cleanly to bottom-right rim of Scan button (x: 1046, y: 158) so button label stays 100% clear!
+        tl.fromTo(".cursor", { x: 260, y: 640, opacity: 0 }, { x: 1046, y: 158, opacity: 1, duration: 0.72, ease: "power3.inOut" }, 0.35);
+        tl.to(".cursor", { scale: 0.78, duration: 0.1, yoyo: true, repeat: 1 }, 1.12);
+        tl.to(".scan-btn", { scale: 0.92, duration: 0.1, yoyo: true, repeat: 1 }, 1.12);
+        tl.fromTo(".btn-ring", { scale: 0.95, opacity: 0.95 }, { scale: 1.35, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.15);
+
+        // Progress sweeps cleanly right after click (t=1.22 -> 1.88s)
+        tl.fromTo(".prog-fill", { scaleX: 0 }, { scaleX: 1, duration: 0.65, ease: "power2.inOut" }, 1.22);
+        tl.set(".pct-label", { innerText: "COMPLETE // AUDIT LOCKED" }, 1.88);
+
+        // Mini result cards & Brag-style sticker pop + OrangeBot switches to Excited at 1.92s!
+        tl.fromTo(".mr-card", { y: 20, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.12, duration: 0.35, ease: "back.out(1.6)" }, 1.88);
+        tl.fromTo(".sticker-pop", { scale: 0.3, opacity: 0, rotation: -14 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.45, ease: "back.out(1.9)" }, 1.95);
+        tl.fromTo(".sparkles", { scale: 0.2, opacity: 0 }, { scale: 1.08, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }, 1.98);
+        tl.set(".bot-wink", { opacity: 0 }, 1.95);
+        tl.set(".bot-excited", { opacity: 1 }, 1.95);
+        tl.fromTo(".bot-excited", { scale: 0.9, y: 12 }, { scale: 1.05, y: -8, duration: 0.4, ease: "back.out(1.8)" }, 1.95);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s3-workspace"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </div>
+</template>

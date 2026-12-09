@@ -1,0 +1,164 @@
+{
+  "backbone": "mobilenet_v2",
+  "best_epoch": null,
+  "test_frames": 620,
+  "test_videos": 155,
+  "frame_level_metrics": {
+    "accuracy": 0.6742,
+    "precision": 0.5813,
+    "recall": 0.4079,
+    "f1_score": 0.4794,
+    "confusion_matrix": [
+      [
+        325,
+        67
+      ],
+      [
+        135,
+        93
+      ]
+    ],
+    "roc_auc": 0.708,
+    "pr_auc": 0.5582
+  },
+  "video_level_mean_prob_metrics": {
+    "accuracy": 0.6903,
+    "precision": 0.6364,
+    "recall": 0.3684,
+    "f1_score": 0.4667,
+    "confusion_matrix": [
+      [
+        86,
+        12
+      ],
+      [
+        36,
+        21
+      ]
+    ],
+    "roc_auc": 0.7454,
+    "pr_auc": 0.5976
+  },
+  "video_level_majority_vote_metrics": {
+    "accuracy": 0.6839,
+    "precision": 0.5833,
+    "recall": 0.4912,
+    "f1_score": 0.5333,
+    "confusion_matrix": [
+      [
+        78,
+        20
+      ],
+      [
+        29,
+        28
+      ]
+    ],
+    "roc_auc": 0.6952,
+    "pr_auc": 0.5212
+  },
+  "video_category_breakdown": {
+    "DeepFakeDetection": {
+      "videos": 12,
+      "true_label": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "Deepfakes": {
+      "videos": 9,
+      "true_label": 1,
+      "correct": 4,
+      "accuracy": 0.4444
+    },
+    "Face2Face": {
+      "videos": 9,
+      "true_label": 1,
+      "correct": 4,
+      "accuracy": 0.4444
+    },
+    "FaceShifter": {
+      "videos": 9,
+      "true_label": 1,
+      "correct": 6,
+      "accuracy": 0.6667
+    },
+    "FaceSwap": {
+      "videos": 9,
+      "true_label": 1,
+      "correct": 1,
+      "accuracy": 0.1111
+    },
+    "NeuralTextures": {
+      "videos": 9,
+      "true_label": 1,
+      "correct": 6,
+      "accuracy": 0.6667
+    },
+    "actors": {
+      "videos": 22,
+      "true_label": 0,
+      "correct": 22,
+      "accuracy": 1.0
+    },
+    "youtube": {
+      "videos": 76,
+      "true_label": 0,
+      "correct": 64,
+      "accuracy": 0.8421
+    }
+  },
+  "frame_classification_report": {
+    "Real (0)": {
+      "precision": 0.7065217391304348,
+      "recall": 0.8290816326530612,
+      "f1-score": 0.7629107981220657,
+      "support": 392.0
+    },
+    "Fake (1)": {
+      "precision": 0.58125,
+      "recall": 0.40789473684210525,
+      "f1-score": 0.4793814432989691,
+      "support": 228.0
+    },
+    "accuracy": 0.6741935483870968,
+    "macro avg": {
+      "precision": 0.6438858695652174,
+      "recall": 0.6184881847475833,
+      "f1-score": 0.6211461207105174,
+      "support": 620.0
+    },
+    "weighted avg": {
+      "precision": 0.6604540673211782,
+      "recall": 0.6741935483870968,
+      "f1-score": 0.658645164412927,
+      "support": 620.0
+    }
+  },
+  "video_classification_report": {
+    "Real (0)": {
+      "precision": 0.7049180327868853,
+      "recall": 0.8775510204081632,
+      "f1-score": 0.7818181818181819,
+      "support": 98.0
+    },
+    "Fake (1)": {
+      "precision": 0.6363636363636364,
+      "recall": 0.3684210526315789,
+      "f1-score": 0.4666666666666667,
+      "support": 57.0
+    },
+    "accuracy": 0.6903225806451613,
+    "macro avg": {
+      "precision": 0.6706408345752608,
+      "recall": 0.6229860365198711,
+      "f1-score": 0.6242424242424243,
+      "support": 155.0
+    },
+    "weighted avg": {
+      "precision": 0.6797077063602712,
+      "recall": 0.6903225806451613,
+      "f1-score": 0.6659237536656891,
+      "support": 155.0
+    }
+  }
+}

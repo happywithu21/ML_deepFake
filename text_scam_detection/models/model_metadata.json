@@ -1,0 +1,39 @@
+{
+  "selected_model_name": "Linear SVM (Calibrated)",
+  "source_model_file": "linear_svm_calibrated_model.pkl",
+  "selection_criteria": "Highest Test Macro F1-score with Spam Recall and ROC-AUC tie-breakers",
+  "test_metrics": {
+    "model": "Linear SVM (Calibrated)",
+    "cv_f1_macro": 0.9693,
+    "cv_spam_recall": 0.9523,
+    "test_accuracy": 0.9838,
+    "test_precision_macro": 0.9737,
+    "test_recall_macro": 0.9808,
+    "test_f1_macro": 0.9772,
+    "test_f1_weighted": 0.9839,
+    "test_spam_precision": 0.9548,
+    "test_spam_recall": 0.9754,
+    "test_spam_f1": 0.965,
+    "test_ham_recall": 0.9863,
+    "test_roc_auc": 0.9965,
+    "test_pr_auc": 0.9942,
+    "best_params": "{\"C\": 0.5, \"class_weight\": \"balanced\"}"
+  },
+  "test_records": 1421,
+  "out_of_distribution_smishing_probe": {
+    "real_smishing_flagged_count": 3,
+    "real_smishing_total": 3,
+    "real_smishing_recall": 1.0,
+    "synthetic_smishing_flagged_count": 17,
+    "synthetic_smishing_total": 19,
+    "synthetic_smishing_recall": 0.8947,
+    "synthetic_ham_correct_count": 1,
+    "synthetic_ham_total": 4
+  },
+  "dataset_limitations": [
+    "Supervised training data contains verified real Class 0 (Legitimate) and Class 1 (Spam) messages from UCI and IIIT-D.",
+    "Class 2 (Scam/Fraud) has 0 real records and Class 3 (Phishing/Smishing) has only 3 real records in the local dataset collection.",
+    "Modern Indian UPI/KYC/digital-arrest scams are mostly absent from the 2011-2012 UCI/IIIT-D training corpora, creating domain shift.",
+    "Prediction module pairs calibrated ML spam probabilities with transparent, rule-based scam-indicator pattern analysis and flags uncertain/out-of-distribution inputs for human review."
+  ]
+}

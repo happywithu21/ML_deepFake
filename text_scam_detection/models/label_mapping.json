@@ -1,0 +1,68 @@
+{
+  "label_to_id": {
+    "Legitimate": 0,
+    "Spam": 1,
+    "Scam/Fraud": 2,
+    "Phishing/Smishing": 3
+  },
+  "id_to_label": {
+    "0": "Legitimate",
+    "1": "Spam",
+    "2": "Scam/Fraud",
+    "3": "Phishing/Smishing"
+  },
+  "source_label_mapping": {
+    "uci_sms_spam_collection": {
+      "ham": {
+        "label_id": 0,
+        "label_name": "Legitimate",
+        "scam_type": "legitimate",
+        "notes": "Original ham messages mapped directly to Legitimate (0)."
+      },
+      "spam": {
+        "label_id": 1,
+        "label_name": "Spam",
+        "scam_type": "unclassified_spam",
+        "notes": "Original UCI spam does not distinguish promotional ads from scams; preserved conservatively as Spam (1)."
+      }
+    },
+    "iiitd_sms_spam_dataset": {
+      "ham": {
+        "label_id": 0,
+        "label_name": "Legitimate",
+        "scam_type": "legitimate",
+        "notes": "Original Ham SMSes mapped directly to Legitimate (0)."
+      },
+      "spam": {
+        "label_id": 1,
+        "label_name": "Spam",
+        "scam_type": "unclassified_spam",
+        "notes": "Original Spam SMSes (mostly Indian promotional/real-estate/quiz SMS) preserved conservatively as Spam (1)."
+      }
+    },
+    "indian_raw": {
+      "ham": {
+        "label_id": 0,
+        "label_name": "Legitimate",
+        "scam_type": "legitimate",
+        "notes": "Synthetic legitimate transactional examples (is_real=False); isolated from supervised training."
+      },
+      "spam": {
+        "label_id": 1,
+        "label_name": "Spam",
+        "scam_type": "promotional",
+        "notes": "Synthetic promotional examples (is_real=False); isolated from supervised training."
+      },
+      "smishing": {
+        "label_id": 3,
+        "label_name": "Phishing/Smishing",
+        "scam_type": "preserved_from_original_category",
+        "notes": "3 real news/PIB FactCheck records (is_real=True) and 19 synthetic/published records (is_real=False). Preserved with original scam category."
+      }
+    }
+  },
+  "supervised_training_scope": {
+    "active_classes": [0, 1],
+    "excluded_classes_reason": "Class 2 (Scam/Fraud) has 0 verified real records in the local dataset collection, and Class 3 (Phishing/Smishing) has only 3 real records (all in indian_raw.csv). Supervised models are therefore trained strictly on verified real Class 0 vs Class 1 data without inventing multi-class labels; the 3 real smishing records are evaluated separately as an out-of-distribution recall probe."
+  }
+}

@@ -17,8 +17,9 @@ data/
 *.wav
 *.mp3
 
-# Model artifacts
-models/
+# Model artifacts (ignore large/experimental binaries; keep small inference weights for teammates)
+/models/
+*/models/*
 *.h5
 *.keras
 *.pth
@@ -26,6 +27,20 @@ models/
 *.onnx
 *.pkl
 *.joblib
+!text_scam_detection/models/text_scam_model.pkl
+!text_scam_detection/models/tfidf_vectorizer.pkl
+!text_scam_detection/models/label_mapping.json
+!text_scam_detection/models/model_metadata.json
+!url_detection/models/url_classifier.pkl
+!url_detection/models/url_feature_columns.json
+!url_detection/models/url_model_metadata.json
+!video_deepfake_detection/models/video_deepfake_model.pt
+!video_deepfake_detection/models/video_model_config.json
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
 
 # Python
 __pycache__/

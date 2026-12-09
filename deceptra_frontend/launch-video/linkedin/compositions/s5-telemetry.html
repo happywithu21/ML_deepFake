@@ -1,0 +1,363 @@
+<template id="s5-telemetry-template">
+  <div data-composition-id="s5-telemetry" data-width="1920" data-height="1080" data-duration="3.2">
+    <div class="stage">
+      <!-- PART A (0.0 -> 1.85s): Frosted Glassmorphism Telemetry Charts natively animated -->
+      <div class="glass-stage">
+        <div class="top-row">
+          <div>
+            <div class="eyebrow mono" data-layout-ignore>GLASSMORPHISM TELEMETRY</div>
+            <h2 class="serif g-title">Real-Time Signals. <span class="lime-mark">Crystal Clear.</span></h2>
+          </div>
+          <div class="pill-live mono" data-layout-ignore>● LIVE STREAM // RLS VAULT</div>
+        </div>
+
+        <div class="charts-grid">
+          <!-- Left Frosted Card: Spline + Capsule Bars -->
+          <div class="glass-card spline-card">
+            <div class="gc-head">
+              <span class="gc-name">Daily Threat Ingestion</span>
+              <span class="gc-pill mono" data-layout-ignore>14D WINDOW • PEAK 185/HR</span>
+            </div>
+            <div class="chart-canvas">
+              <!-- 14 Growing Gradient Capsule Bars -->
+              <div class="bars-row">
+                <div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div>
+                <div class="bar b4"></div><div class="bar b5"></div><div class="bar b6"></div>
+                <div class="bar b7"></div><div class="bar b8"></div><div class="bar b9"></div>
+                <div class="bar b10"></div><div class="bar b11"></div><div class="bar b12"></div>
+                <div class="bar b13"></div><div class="bar b14"></div>
+              </div>
+              <!-- Smooth Animated SVG Cubic Spline Drawing Across Axis -->
+              <svg class="spline-svg" viewBox="0 0 920 260" fill="none">
+                <defs>
+                  <linearGradient id="splineArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#D4FA37" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#D4FA37" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  class="spline-fill"
+                  d="M20 205 C110 190, 170 155, 250 140 C330 125, 385 162, 465 110 C545 58, 620 130, 700 84 C780 38, 845 70, 900 42 L900 260 L20 260 Z"
+                  fill="url(#splineArea)"
+                />
+                <path
+                  class="spline-line"
+                  d="M20 205 C110 190, 170 155, 250 140 C330 125, 385 162, 465 110 C545 58, 620 130, 700 84 C780 38, 845 70, 900 42"
+                  stroke="#141513"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                />
+                <circle class="peak-dot" cx="900" cy="42" r="11" fill="#D4FA37" stroke="#141513" stroke-width="4" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Frosted Card: Risk Severity Donut Ring + OrangeBot Helper -->
+          <div class="glass-card donut-card">
+            <div class="gc-head">
+              <span class="gc-name">Risk Severity Ring</span>
+            </div>
+            <div class="donut-wrap">
+              <svg width="290" height="290" viewBox="0 0 290 290">
+                <circle cx="145" cy="145" r="106" fill="none" stroke="rgba(20,21,19,0.08)" stroke-width="26" />
+                <circle
+                  class="d-seg-ok"
+                  cx="145"
+                  cy="145"
+                  r="106"
+                  fill="none"
+                  stroke="#141513"
+                  stroke-width="26"
+                  stroke-dasharray="666"
+                  stroke-dashoffset="160"
+                  stroke-linecap="round"
+                  transform="rotate(-90 145 145)"
+                />
+                <circle
+                  class="d-seg-warn"
+                  cx="145"
+                  cy="145"
+                  r="106"
+                  fill="none"
+                  stroke="#DC2626"
+                  stroke-width="26"
+                  stroke-dasharray="145 521"
+                  stroke-dashoffset="-20"
+                  stroke-linecap="round"
+                  transform="rotate(-90 145 145)"
+                />
+              </svg>
+              <div class="donut-center">
+                <div class="dc-num mono">24,892</div>
+                <div class="dc-sub mono" data-layout-ignore>SCANS AUDITED</div>
+              </div>
+            </div>
+            <img class="mini-bot" src="assets/bot-happy.png" alt="OrangeBot Monitoring" data-layout-allow-overlap />
+          </div>
+        </div>
+      </div>
+
+      <!-- PART B (1.85s -> 3.2s): Brag-Style Full-Bleed Obsidian KPI Strip (Brag frames 21-22) -->
+      <div class="kpi-curtain">
+        <div class="kpi-row">
+          <div class="kpi k1">
+            <div class="k-num mono" style="color: #D4FA37;">97.4%</div>
+            <div class="k-lbl">DETECTION CERTAINTY</div>
+          </div>
+          <div class="kpi k2">
+            <div class="k-num mono" style="color: #FFFFFF;">&lt; 120ms</div>
+            <div class="k-lbl">INFERENCE LATENCY</div>
+          </div>
+          <div class="kpi k3">
+            <div class="k-num mono" style="color: #F08A24;">0</div>
+            <div class="k-lbl">UNVERIFIED TRUST</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="s5-telemetry"] .stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background-color: #F4F4EF;
+        background-image:
+          radial-gradient(circle at 22% 30%, rgba(212, 250, 55, 0.28) 0%, transparent 45%),
+          radial-gradient(circle at 78% 76%, rgba(240, 138, 36, 0.16) 0%, transparent 45%),
+          linear-gradient(to right, rgba(20, 21, 19, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(20, 21, 19, 0.04) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      }
+
+      [data-composition-id="s5-telemetry"] .glass-stage {
+        padding: 120px 96px 70px;
+        height: 100%;
+      }
+
+      [data-composition-id="s5-telemetry"] .top-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 36px;
+      }
+
+      [data-composition-id="s5-telemetry"] .eyebrow {
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        color: #5C5F58;
+        margin-bottom: 10px;
+      }
+
+      [data-composition-id="s5-telemetry"] .g-title {
+        font-size: 72px;
+        font-weight: 600;
+        color: #141513;
+      }
+
+      [data-composition-id="s5-telemetry"] .lime-mark {
+        display: inline-block;
+        background: #D4FA37;
+        border: 3px solid #141513;
+        padding: 2px 18px 6px;
+        box-shadow: 6px 6px 0 #141513;
+      }
+
+      [data-composition-id="s5-telemetry"] .pill-live {
+        background: #141513;
+        color: #D4FA37;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      [data-composition-id="s5-telemetry"] .charts-grid {
+        display: grid;
+        grid-template-columns: 1.7fr 1fr;
+        gap: 32px;
+        height: 670px;
+      }
+
+      [data-composition-id="s5-telemetry"] .glass-card {
+        position: relative;
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(24px);
+        border: 2.5px solid #141513;
+        border-radius: 28px;
+        padding: 34px 36px;
+        box-shadow: 0 24px 48px rgba(20, 21, 19, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      [data-composition-id="s5-telemetry"] .gc-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      [data-composition-id="s5-telemetry"] .gc-name {
+        font-size: 32px;
+        font-weight: 800;
+        color: #141513;
+      }
+
+      [data-composition-id="s5-telemetry"] .gc-pill {
+        background: #D4FA37;
+        border: 1.5px solid #141513;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      [data-composition-id="s5-telemetry"] .chart-canvas {
+        position: relative;
+        height: 500px;
+        background: rgba(244, 244, 239, 0.65);
+        border: 1.5px solid rgba(20, 21, 19, 0.12);
+        border-radius: 20px;
+        overflow: hidden;
+        padding: 36px 24px 20px;
+      }
+
+      [data-composition-id="s5-telemetry"] .bars-row {
+        position: absolute;
+        left: 34px;
+        right: 34px;
+        bottom: 24px;
+        height: 220px;
+        display: flex;
+        align-items: flex-end;
+        gap: 18px;
+      }
+
+      [data-composition-id="s5-telemetry"] .bar {
+        flex: 1;
+        border-radius: 10px 10px 4px 4px;
+        background: linear-gradient(180deg, #D4FA37 0%, #F08A24 100%);
+        border: 1.5px solid #141513;
+        transform-origin: bottom center;
+      }
+
+      [data-composition-id="s5-telemetry"] .b1 { height: 32%; }
+      [data-composition-id="s5-telemetry"] .b2 { height: 42%; }
+      [data-composition-id="s5-telemetry"] .b3 { height: 50%; }
+      [data-composition-id="s5-telemetry"] .b4 { height: 45%; }
+      [data-composition-id="s5-telemetry"] .b5 { height: 64%; }
+      [data-composition-id="s5-telemetry"] .b6 { height: 74%; }
+      [data-composition-id="s5-telemetry"] .b7 { height: 56%; }
+      [data-composition-id="s5-telemetry"] .b8 { height: 68%; }
+      [data-composition-id="s5-telemetry"] .b9 { height: 48%; }
+      [data-composition-id="s5-telemetry"] .b10 { height: 84%; }
+      [data-composition-id="s5-telemetry"] .b11 { height: 70%; }
+      [data-composition-id="s5-telemetry"] .b12 { height: 92%; }
+      [data-composition-id="s5-telemetry"] .b13 { height: 62%; }
+      [data-composition-id="s5-telemetry"] .b14 { height: 88%; }
+
+      [data-composition-id="s5-telemetry"] .spline-svg {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        z-index: 3;
+      }
+
+      [data-composition-id="s5-telemetry"] .donut-wrap {
+        position: relative;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      [data-composition-id="s5-telemetry"] .donut-center {
+        position: absolute;
+        text-align: center;
+      }
+
+      [data-composition-id="s5-telemetry"] .dc-num {
+        font-size: 46px;
+        font-weight: 800;
+        color: #141513;
+      }
+
+      [data-composition-id="s5-telemetry"] .dc-sub {
+        font-size: 13px;
+        font-weight: 700;
+        color: #5C5F58;
+      }
+
+      [data-composition-id="s5-telemetry"] .mini-bot {
+        position: absolute;
+        right: -12px;
+        bottom: -14px;
+        width: 170px;
+        height: 170px;
+        object-fit: contain;
+        filter: drop-shadow(0 12px 18px rgba(20, 21, 19, 0.22));
+      }
+
+      [data-composition-id="s5-telemetry"] .kpi-curtain {
+        position: absolute;
+        inset: 0;
+        background: #141513;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        clip-path: inset(0 0 0 100%);
+      }
+
+      [data-composition-id="s5-telemetry"] .kpi-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 1640px;
+        gap: 60px;
+        text-align: center;
+      }
+
+      [data-composition-id="s5-telemetry"] .k-num {
+        font-size: 128px;
+        font-weight: 800;
+        line-height: 1.0;
+        margin-bottom: 18px;
+      }
+
+      [data-composition-id="s5-telemetry"] .k-lbl {
+        font-size: 24px;
+        letter-spacing: 0.18em;
+        font-weight: 700;
+        color: #E6ECD2;
+      }
+    </style>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(".glass-card", { y: 36, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.12, duration: 0.45, ease: "power3.out" }, 0);
+        tl.fromTo(".bar", { scaleY: 0 }, { scaleY: 1, stagger: 0.035, duration: 0.45, ease: "back.out(1.4)" }, 0.12);
+        tl.fromTo(".spline-line", { strokeDasharray: 1200, strokeDashoffset: 1200 }, { strokeDashoffset: 0, duration: 0.95, ease: "power2.out" }, 0.18);
+        tl.fromTo(".spline-fill", { opacity: 0 }, { opacity: 1, duration: 0.55 }, 0.45);
+        tl.fromTo(".peak-dot", { scale: 0, transformOrigin: "900px 42px" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.05);
+
+        tl.fromTo(".d-seg-ok", { strokeDashoffset: 666 }, { strokeDashoffset: 160, duration: 0.85, ease: "power2.out" }, 0.2);
+        tl.fromTo(".d-seg-warn", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.55);
+        tl.fromTo(".mini-bot", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.7)" }, 0.5);
+
+        // 1.85s: Obsidian horizontal curtain wipe -> massive kinetic KPI stats + cleanly hide backing glass-stage
+        tl.to(".kpi-curtain", { clipPath: "inset(0 0 0 0%)", duration: 0.35, ease: "expo.inOut" }, 1.85);
+        tl.set(".glass-stage", { autoAlpha: 0 }, 2.21);
+        tl.fromTo(".kpi", { y: 40, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, stagger: 0.12, duration: 0.45, ease: "back.out(1.6)" }, 2.02);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s5-telemetry"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </div>
+</template>
